@@ -14,7 +14,6 @@ const QUOTES = [
     '持续记录，就是持续思考。',
 ];
 
-// 先改成你自己的仓库地址
 const GITHUB_URL = 'https://github.com/your-name/your-repo';
 
 function getDailyQuote() {
@@ -25,29 +24,42 @@ function getDailyQuote() {
 function App() {
     const [view, setView] = useState<ViewMode>('home');
     const [selectedNode, setSelectedNode] = useState<TreeNode | null>(null);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const content = selectedNode ? articleMap.get(selectedNode.path) ?? '' : '';
 
     const handleSelectArticle = (node: TreeNode) => {
         setSelectedNode(node);
         setView('article');
+        setMobileMenuOpen(false);
     };
 
     const goHome = () => {
         setView('home');
         setSelectedNode(null);
+        setMobileMenuOpen(false);
     };
 
     const goAbout = () => {
         setView('about');
         setSelectedNode(null);
+        setMobileMenuOpen(false);
     };
 
     return (
         <div className="app-shell">
-            {/* 顶部导航 */}
             <header className="top-nav">
-                <div className="nav-brand">📘 Poker Knowledge</div>
+                <div className="nav-left">
+                    <button
+                        className="mobile-menu-btn"
+                        onClick={() => setMobileMenuOpen(true)}
+                        aria-label="打开文章目录"
+                    >
+                        ☰ 目录
+                    </button>
+                    <div className="nav-brand">📘 Poker Knowledge</div>
+                </div>
+
                 <nav className="nav-actions">
                     <button
                         className={`nav-btn ${view === 'home' ? 'active' : ''}`}
@@ -64,10 +76,24 @@ function App() {
                 </nav>
             </header>
 
-            {/* 中间主体：左目录 + 右内容 */}
             <div className="app-layout">
-                <aside className="sidebar">
-                    <div className="sidebar-title">📚 文章目录</div>
+                <div
+                    className={`sidebar-backdrop ${mobileMenuOpen ? 'show' : ''}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                />
+
+                <aside className={`sidebar ${mobileMenuOpen ? 'open' : ''}`}>
+                    <div className="sidebar-header">
+                        <div className="sidebar-title">📚 文章目录</div>
+                        <button
+                            className="sidebar-close-btn"
+                            onClick={() => setMobileMenuOpen(false)}
+                            aria-label="关闭目录"
+                        >
+                            ✕
+                        </button>
+                    </div>
+
                     <FileTree
                         nodes={articleTree}
                         selectedPath={view === 'article' ? selectedNode?.path : undefined}
@@ -161,7 +187,6 @@ function App() {
                 </main>
             </div>
 
-            {/* 底部通栏 */}
             <footer className="app-footer">
                 <span className="footer-quote">✦ {getDailyQuote()}</span>
                 <a

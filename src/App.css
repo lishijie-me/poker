@@ -18,6 +18,14 @@
   padding: 0 20px;
   background: #fff;
   border-bottom: 1px solid #e5e7eb;
+  gap: 12px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
 .nav-brand {
@@ -25,12 +33,15 @@
   font-weight: 700;
   color: #111827;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .nav-btn {
@@ -42,6 +53,7 @@
   color: #4b5563;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
 }
 
 .nav-btn:hover {
@@ -54,12 +66,30 @@
   font-weight: 600;
 }
 
-/* 中间主体：扣除顶栏和底栏后的剩余高度 */
+/* 移动端目录按钮，桌面隐藏 */
+.mobile-menu-btn {
+  display: none;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  color: #374151;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mobile-menu-btn:hover {
+  background: #eef1f6;
+}
+
+/* 中间主体 */
 .app-layout {
   flex: 1;
   min-height: 0;
   display: flex;
   overflow: hidden;
+  position: relative;
 }
 
 /* 左侧栏 */
@@ -73,13 +103,35 @@
   border-right: 1px solid #e5e7eb;
 }
 
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 4px 8px 12px;
+  margin-bottom: 4px;
+}
+
 .sidebar-title {
   font-size: 15px;
   font-weight: 700;
   color: #111827;
-  padding: 4px 8px 12px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid #e5e7eb;
+}
+
+/* 移动端抽屉关闭按钮，桌面隐藏 */
+.sidebar-close-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+/* 移动端遮罩，桌面隐藏 */
+.sidebar-backdrop {
+  display: none;
 }
 
 /* 目录树 */
@@ -171,6 +223,7 @@
   color: #111827;
   padding-bottom: 12px;
   border-bottom: 1px solid #e5e7eb;
+  overflow-wrap: anywhere;
 }
 
 .empty-tip {
@@ -180,7 +233,7 @@
   text-align: center;
 }
 
-/* 首页 / 关于 占位视图 */
+/* 首页 / 关于 */
 .page-view {
   max-width: 720px;
   margin: 0 auto;
@@ -223,6 +276,7 @@
   line-height: 1.8;
   color: #374151;
   text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .article-markdown > :first-child {
@@ -337,7 +391,7 @@
   flex: 0 0 38px;
   display: flex;
   align-items: center;
-  justify-content: center; /* 原来是 space-between */
+  justify-content: center;
   gap: 18px;
   padding: 0 20px;
   background: #f8fafc;
@@ -355,7 +409,6 @@
 
 .footer-link {
   flex-shrink: 0;
-  /* 去掉原来的 margin-left: 16px，统一用 gap 控制间距 */
   color: #4b5563;
   text-decoration: none;
   transition: color 0.15s;
@@ -364,4 +417,131 @@
 .footer-link:hover {
   color: #1d4ed8;
   text-decoration: underline;
+}
+
+/* 关于页卡片 */
+.about-view h2 {
+  margin: 28px 0 10px;
+  font-size: 18px;
+  color: #111827;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 8px;
+}
+
+.about-card {
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.about-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: #111827;
+}
+
+.about-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+/* 手机端适配 */
+@media (max-width: 768px) {
+  .top-nav {
+    padding: 0 12px;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-brand {
+    font-size: 14px;
+  }
+
+  .nav-btn {
+    padding: 5px 9px;
+    font-size: 13px;
+  }
+
+  /* 侧栏变抽屉 */
+  .sidebar {
+    position: fixed;
+    top: 48px;
+    left: 0;
+    bottom: 38px;
+    width: 280px;
+    max-width: 82vw;
+    z-index: 100;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close-btn {
+    display: inline-block;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    top: 48px;
+    left: 0;
+    right: 0;
+    bottom: 38px;
+    background: rgba(15, 23, 42, 0.35);
+    z-index: 90;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .sidebar-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* 内容区全宽、缩小边距 */
+  .content-area {
+    padding: 18px 16px 28px;
+  }
+
+  .article-body,
+  .page-view {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .article-title,
+  .page-view h1 {
+    font-size: 22px;
+  }
+
+  .article-markdown {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .app-footer {
+    padding: 0 12px;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
 }
