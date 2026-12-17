@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { articleTree, articleMap, resolveImagePath } from './articleTree';
+import { activityData } from './generated/activity';
 import { FileTree } from './components/FileTree';
+import { HeatmapView } from './components/HeatmapView';
 import type { TreeNode } from './articleTree';
 import './App.css';
 
-type ViewMode = 'home' | 'article' | 'about';
+type ViewMode = 'home' | 'article' | 'heatmap' | 'about';
 
 const QUOTES = [
     '今天也要比昨天更清楚一点。',
@@ -21,6 +23,19 @@ function getDailyQuote() {
     return QUOTES[day % QUOTES.length];
 }
 
+function findFileNodeByPath(nodes: TreeNode[], targetPath: string): TreeNode | null {
+    for (const node of nodes) {
+        if (node.type === 'file' && node.path === targetPath) {
+            return node;
+        }
+        if (node.children) {
+            const found = findFileNodeByPath(node.children, targetPath);
+            if (found) return found;
+        }
+    }
+    return null;
+}
+
 function App() {
     const [view, setView] = useState<ViewMode>('home');
     const [selectedNode, setSelectedNode] = useState<TreeNode | null>(null);
@@ -34,8 +49,21 @@ function App() {
         setMobileMenuOpen(false);
     };
 
+    const handleOpenArticleByPath = (articlePath: string) => {
+        const node = findFileNodeByPath(articleTree, articlePath);
+        if (node) {
+            handleSelectArticle(node);
+        }
+    };
+
     const goHome = () => {
         setView('home');
+        setSelectedNode(null);
+        setMobileMenuOpen(false);
+    };
+
+    const goHeatmap = () => {
+        setView('heatmap');
         setSelectedNode(null);
         setMobileMenuOpen(false);
     };
@@ -66,6 +94,12 @@ function App() {
                         onClick={goHome}
                     >
                         首页
+                    </button>
+                    <button
+                        className={`nav-btn ${view === 'heatmap' ? 'active' : ''}`}
+                        onClick={goHeatmap}
+                    >
+                        热力图
                     </button>
                     <button
                         className={`nav-btn ${view === 'about' ? 'active' : ''}`}
@@ -107,12 +141,20 @@ function App() {
                             <h1>欢迎来到我的知识库</h1>
                             <p>
                                 这里按文件夹整理了我的文章与笔记。从左侧目录选择一篇文章开始阅读，
-                                也可以先看看「关于」了解这个站点。
+                                也可以看看「热力图」了解更新节奏。
                             </p>
                             <div className="home-tip">
                                 当前共收录 <strong>{articleMap.size}</strong> 篇文章。
                             </div>
                         </section>
+                    )}
+
+                    {view === 'heatmap' && (
+                        <HeatmapView
+                            days={activityData.days}
+                            totalArticles={articleMap.size}
+                            onOpenArticle={handleOpenArticleByPath}
+                        />
                     )}
 
                     {view === 'about' && (
@@ -153,9 +195,7 @@ function App() {
                             </p>
 
                             <h2>联系</h2>
-                            <p>
-                                可以通过底部 GitHub 链接找到我。后续也可以补上邮箱或其他平台。
-                            </p>
+                            <p>可以通过底部 GitHub 链接找到我。</p>
                         </section>
                     )}
 

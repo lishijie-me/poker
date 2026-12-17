@@ -545,3 +545,234 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 热力图页面 */
+.heatmap-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stat-card {
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.stat-value {
+  font-size: 20px;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.stat-date {
+  font-size: 16px;
+}
+
+.heatmap-card {
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.heatmap-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.heatmap-inner {
+  width: max-content;
+  min-width: 100%;
+}
+
+.heatmap-months {
+  position: relative;
+  height: 18px;
+  margin-left: 26px;
+  margin-bottom: 4px;
+}
+
+.heatmap-month {
+  position: absolute;
+  top: 0;
+  font-size: 11px;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.heatmap-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.heatmap-weekdays {
+  width: 20px;
+  flex: 0 0 20px;
+  display: grid;
+  grid-template-rows: repeat(7, 13px);
+  row-gap: 3px;
+  font-size: 10px;
+  color: #9ca3af;
+  text-align: right;
+  padding-right: 2px;
+  line-height: 13px;
+}
+
+.heatmap-grid {
+  display: flex;
+  gap: 3px;
+}
+
+.heatmap-week {
+  display: grid;
+  grid-template-rows: repeat(7, 13px);
+  row-gap: 3px;
+}
+
+.heatmap-cell {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  background: #ebedf0;
+  transition: transform 0.1s;
+}
+
+.heatmap-cell:hover:not(:disabled) {
+  transform: scale(1.18);
+  border-color: #93c5fd;
+}
+
+.heatmap-cell.future {
+  background: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+.heatmap-cell.selected {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 1px;
+}
+
+.heatmap-cell.level-0,
+.legend-cell.level-0 {
+  background: #ebedf0;
+}
+
+.heatmap-cell.level-1,
+.legend-cell.level-1 {
+  background: #bfdbfe;
+}
+
+.heatmap-cell.level-2,
+.legend-cell.level-2 {
+  background: #60a5fa;
+}
+
+.heatmap-cell.level-3,
+.legend-cell.level-3 {
+  background: #2563eb;
+}
+
+.heatmap-cell.level-4,
+.legend-cell.level-4 {
+  background: #1e3a8a;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.legend-cell {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.heatmap-detail {
+  margin-top: 18px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.heatmap-detail-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: #111827;
+}
+
+.heatmap-article-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.heatmap-article-btn {
+  width: 100%;
+  text-align: left;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  color: #374151;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.heatmap-article-btn:hover:not(:disabled) {
+  background: #e0ecff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.heatmap-article-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.heatmap-empty {
+  margin: 0;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+@media (max-width: 768px) {
+  .heatmap-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .heatmap-card {
+    padding: 12px;
+  }
+
+  .heatmap-detail {
+    padding: 12px;
+  }
+}
