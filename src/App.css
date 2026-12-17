@@ -589,16 +589,32 @@
 .heatmap-scroll {
   overflow-x: auto;
   padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.heatmap-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.heatmap-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.heatmap-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .heatmap-inner {
   width: max-content;
   min-width: 100%;
+  padding-right: 18px; /* 让最后一列不贴边 */
 }
 
 .heatmap-months {
   position: relative;
   height: 18px;
+  width: 845px;            /* 53 * 16 - 3，与网格等宽 */
   margin-left: 26px;
   margin-bottom: 4px;
 }
@@ -658,7 +674,8 @@
 }
 
 .heatmap-cell.future {
-  background: transparent;
+  background: #f8fafc;     /* 原来是 transparent */
+  border-color: transparent;
   cursor: default;
   pointer-events: none;
 }
