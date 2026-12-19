@@ -134,7 +134,7 @@ export function HeatmapView({ days, totalArticles, onOpenArticle }: Props) {
     return (
         <section className="page-view heatmap-view">
             <h1>更新热力图</h1>
-            <p>记录 src/posts 下文章的新增与修改节奏，数据自动来自 Git 提交历史。</p>
+            <p>记录 文章的新增与修改节奏。</p>
 
             <div className="heatmap-stats">
                 <div className="stat-card">

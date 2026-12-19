@@ -10,13 +10,11 @@ import './App.css';
 type ViewMode = 'home' | 'article' | 'heatmap' | 'about';
 
 const QUOTES = [
-    '今天也要比昨天更清楚一点。',
-    '慢慢来，比较快。',
-    '把复杂问题拆开，就没有那么可怕。',
-    '持续记录，就是持续思考。',
+    'fake it til you make it。',
+    '过程就是结果。',
 ];
 
-const GITHUB_URL = 'https://github.com/your-name/your-repo';
+const GITHUB_URL = 'https://github.com/show_name_@';
 
 function getDailyQuote() {
     const day = Math.floor(Date.now() / 86400000);
@@ -85,7 +83,7 @@ function App() {
                     >
                         ☰ 目录
                     </button>
-                    <div className="nav-brand">📘 Poker Knowledge</div>
+                    <div className="nav-brand">📘 Poker</div>
                 </div>
 
                 <nav className="nav-actions">
@@ -140,8 +138,7 @@ function App() {
                         <section className="page-view home-view">
                             <h1>欢迎来到我的知识库</h1>
                             <p>
-                                这里按文件夹整理了我的文章与笔记。从左侧目录选择一篇文章开始阅读，
-                                也可以看看「热力图」了解更新节奏。
+                                这里按文件夹整理了我的文章与笔记。从左侧目录选择一篇文章开始阅读。
                             </p>
                             <div className="home-tip">
                                 当前共收录 <strong>{articleMap.size}</strong> 篇文章。
