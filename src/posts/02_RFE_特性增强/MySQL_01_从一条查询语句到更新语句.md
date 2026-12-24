@@ -1,6 +1,6 @@
 【MySQL SQL 执行流程图】
 
-![](MySQL_01_从一条查询语句说起.assets/MySQL%20SQL执行流程.png)
+![](MySQL_01_从一条查询语句到更新语句.assets/MySQL%20SQL执行流程.png)
 ## 架构
 
 ### Server 层
