@@ -168,15 +168,15 @@ function App() {
                                     <p>愿景、审美与做事原则。</p>
                                 </div>
                                 <div className="about-card">
-                                    <h3>02 RFE Tech</h3>
+                                    <h3>02 RFE 特性增强</h3>
                                     <p>技术研发、系统与底层相关笔记。</p>
                                 </div>
                                 <div className="about-card">
-                                    <h3>03 CVE Defense</h3>
+                                    <h3>03 CVE 漏洞修复</h3>
                                     <p>漏洞分析、安全防御与分类研究。</p>
                                 </div>
                                 <div className="about-card">
-                                    <h3>04 Output</h3>
+                                    <h3>04 输出</h3>
                                     <p>文章输出、术语表与专题整理。</p>
                                 </div>
                                 <div className="about-card">
