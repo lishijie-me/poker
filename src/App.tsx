@@ -64,11 +64,11 @@ function App() {
         setMobileMenuOpen(false);
     };
 
-    const goHeatmap = () => {
-        setView('heatmap');
-        setSelectedNode(null);
-        setMobileMenuOpen(false);
-    };
+    // const goHeatmap = () => {
+    //     setView('heatmap');
+    //     setSelectedNode(null);
+    //     setMobileMenuOpen(false);
+    // };
 
     const goPlan = () => {
         setView('plan');
@@ -103,12 +103,12 @@ function App() {
                     >
                         首页
                     </button>
-                    <button
-                        className={`nav-btn ${view === 'heatmap' ? 'active' : ''}`}
-                        onClick={goHeatmap}
-                    >
-                        热力图
-                    </button>
+                    {/*<button*/}
+                    {/*    className={`nav-btn ${view === 'heatmap' ? 'active' : ''}`}*/}
+                    {/*    onClick={goHeatmap}*/}
+                    {/*>*/}
+                    {/*    热力图*/}
+                    {/*</button>*/}
                     <button
                         className={`nav-btn ${view === 'plan' ? 'active' : ''}`}
                         onClick={goPlan}
