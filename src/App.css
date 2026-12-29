@@ -902,3 +902,72 @@
     font-size: 14px;
   }
 }
+
+.plan-history {
+  margin-top: 28px;
+}
+
+.plan-history-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.plan-history-divider::before,
+.plan-history-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.plan-history-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f8fafc;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.plan-history-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+  text-align: left;
+}
+
+.plan-history-toggle:hover {
+  background: #eef1f6;
+}
+
+.plan-history-arrow {
+  display: inline-block;
+  transition: transform 0.15s;
+  color: #9ca3af;
+}
+
+.plan-history-arrow.open {
+  transform: rotate(90deg);
+}
+
+.plan-history-content {
+  padding: 0 14px 14px;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+}
+
+.plan-history-content h1 {
+  font-size: 20px;
+  margin-top: 16px;
+}

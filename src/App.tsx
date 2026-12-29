@@ -5,7 +5,7 @@ import { activityData } from './generated/activity';
 import { FileTree } from './components/FileTree';
 import { HeatmapView } from './components/HeatmapView';
 import { PlanView } from './components/PlanView';
-import plan2027Raw from './plans/2027.md?raw';
+import { plans, latestYear } from './plans';
 import type { TreeNode } from './articleTree';
 import './App.css';
 
@@ -113,7 +113,7 @@ function App() {
                         className={`nav-btn ${view === 'plan' ? 'active' : ''}`}
                         onClick={goPlan}
                     >
-                        2027
+                        {latestYear}
                     </button>
                     <button
                         className={`nav-btn ${view === 'about' ? 'active' : ''}`}
@@ -171,7 +171,7 @@ function App() {
                         />
                     )}
 
-                    {view === 'plan' && <PlanView raw={plan2027Raw} />}
+                    {view === 'plan' && <PlanView plans={plans} />}
 
                     {view === 'about' && (
                         <section className="page-view about-view">

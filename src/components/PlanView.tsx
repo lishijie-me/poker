@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
+import type { PlanDoc } from '../plans';
 
 interface PlanSection {
     number: string;
@@ -12,27 +14,16 @@ interface ParsedPlan {
     sections: PlanSection[];
 }
 
-interface Props {
-    raw: string;
-}
-
 function parsePlan(raw: string): ParsedPlan {
     const lines = raw.replace(/\r\n/g, '\n').split('\n');
-
     let title = '';
     let keywords = '';
     const sections: PlanSection[] = [];
-
     let currentSection: PlanSection | null = null;
-    let inKeywordsBlock = false;
 
     for (const line of lines) {
         const trimmed = line.trim();
-
-        if (!trimmed) {
-            inKeywordsBlock = false;
-            continue;
-        }
+        if (!trimmed) continue;
 
         if (trimmed.startsWith('# ')) {
             title = trimmed.slice(2).trim();
@@ -49,7 +40,6 @@ function parsePlan(raw: string): ParsedPlan {
                 items: [],
             };
             sections.push(currentSection);
-            inKeywordsBlock = false;
             continue;
         }
 
@@ -60,26 +50,14 @@ function parsePlan(raw: string): ParsedPlan {
 
         if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
             const item = trimmed.replace(/^[-*]\s+/, '');
-            if (currentSection) {
-                currentSection.items.push(item);
-            }
+            if (currentSection) currentSection.items.push(item);
             continue;
         }
 
-        // 没有归入当前 section 的普通说明文字（例如关键词下一行续写）
         if (!currentSection) {
-            inKeywordsBlock = true;
-            if (keywords) {
-                keywords += ' ' + trimmed;
-            } else {
-                keywords = trimmed;
-            }
+            keywords = keywords ? `${keywords} ${trimmed}` : trimmed;
         } else {
             currentSection.items.push(trimmed);
-        }
-
-        if (inKeywordsBlock) {
-            // 目前只是防止空行后丢失，不需要额外动作
         }
     }
 
@@ -88,9 +66,7 @@ function parsePlan(raw: string): ParsedPlan {
 
 function renderItemText(item: string) {
     const match = item.match(/^([^：:]{1,12})[：:]\s*(.+)$/);
-    if (!match) {
-        return <>{item}</>;
-    }
+    if (!match) return <>{item}</>;
 
     return (
         <>
@@ -100,12 +76,20 @@ function renderItemText(item: string) {
     );
 }
 
-export function PlanView({ raw }: Props) {
+function PlanContent({ raw }: { raw: string }) {
     const plan = parsePlan(raw);
 
+    if (plan.sections.length === 0) {
+        return (
+            <div className="article-markdown">
+                <ReactMarkdown>{raw}</ReactMarkdown>
+            </div>
+        );
+    }
+
     return (
-        <section className="page-view plan-view">
-            <h1>{plan.title || '计划'}</h1>
+        <>
+            {plan.title && <h1>{plan.title}</h1>}
 
             {plan.keywords && (
                 <div className="plan-keywords">
@@ -132,6 +116,63 @@ export function PlanView({ raw }: Props) {
                     </article>
                 ))}
             </div>
+        </>
+    );
+}
+
+interface Props {
+    plans: PlanDoc[];
+}
+
+export function PlanView({ plans }: Props) {
+    const [openYears, setOpenYears] = useState<Record<number, boolean>>({});
+
+    if (plans.length === 0) {
+        return <section className="page-view plan-view"><p>暂无计划文档。</p></section>;
+    }
+
+    const [latest, ...history] = plans;
+
+    const toggleYear = (year: number) => {
+        setOpenYears((prev) => ({ ...prev, [year]: !prev[year] }));
+    };
+
+    return (
+        <section className="page-view plan-view">
+            <PlanContent raw={latest.raw} />
+
+            {history.length > 0 && (
+                <div className="plan-history">
+                    <div className="plan-history-divider">
+                        <span>历史年份</span>
+                    </div>
+
+                    {history.map((doc) => {
+                        const parsed = parsePlan(doc.raw);
+                        const heading = parsed.title || `${doc.year} 历史记录`;
+                        const isOpen = Boolean(openYears[doc.year]);
+
+                        return (
+                            <div className="plan-history-item" key={doc.year}>
+                                <button
+                                    type="button"
+                                    className="plan-history-toggle"
+                                    onClick={() => toggleYear(doc.year)}
+                                >
+                                    <span className={`plan-history-arrow ${isOpen ? 'open' : ''}`}>▸</span>
+                                    <span>{heading}</span>
+                                </button>
+
+                                {isOpen && (
+                                    <div className="plan-history-content">
+                                        <PlanContent raw={doc.raw} />
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })}
+                </div>
+            )}
         </section>
     );
 }
