@@ -14,6 +14,12 @@ interface ParsedPlan {
     sections: PlanSection[];
 }
 
+interface TimelineEvent {
+    monthText: string;
+    dayText: string;
+    content: string;
+}
+
 function parsePlan(raw: string): ParsedPlan {
     const lines = raw.replace(/\r\n/g, '\n').split('\n');
     let title = '';
@@ -62,6 +68,35 @@ function parsePlan(raw: string): ParsedPlan {
     }
 
     return { title, keywords, sections };
+}
+
+function parseTimeline(raw: string): { title: string; events: TimelineEvent[] } {
+    const lines = raw.replace(/\r\n/g, '\n').split('\n');
+    let title = '';
+    const events: TimelineEvent[] = [];
+
+    for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+
+        if (trimmed.startsWith('# ')) {
+            title = trimmed.slice(2).trim();
+            continue;
+        }
+
+        const match = trimmed.match(/^[-*]\s+(\d{1,2})[-/](\d{1,2})\s+(.+)$/);
+        if (match) {
+            const monthNum = Number(match[1]);
+            const dayNum = Number(match[2]);
+            events.push({
+                monthText: `${monthNum}月`,
+                dayText: String(dayNum).padStart(2, '0'),
+                content: match[3].trim(),
+            });
+        }
+    }
+
+    return { title, events };
 }
 
 function renderItemText(item: string) {
@@ -120,6 +155,42 @@ function PlanContent({ raw }: { raw: string }) {
     );
 }
 
+function TimelineContent({
+                             title,
+                             events,
+                         }: {
+    title: string;
+    events: TimelineEvent[];
+}) {
+    return (
+        <div className="history-timeline-wrap">
+            {title && <h2 className="history-timeline-title">{title}</h2>}
+
+            <div className="history-timeline">
+                {events.map((event, idx) => (
+                    <div className="history-timeline-row" key={`${event.monthText}-${event.dayText}-${idx}`}>
+                        <div className="history-timeline-axis">
+                            <span className="history-dot" />
+                            {idx < events.length - 1 && <span className="history-line" />}
+                        </div>
+
+                        <div className="history-card">
+                            <div className="history-date">
+                                <span className="history-month">{event.monthText}</span>
+                                <span className="history-day">{event.dayText}</span>
+                            </div>
+
+                            <div className="history-desc">
+                                <ReactMarkdown>{event.content}</ReactMarkdown>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}
+
 interface Props {
     plans: PlanDoc[];
 }
@@ -128,7 +199,11 @@ export function PlanView({ plans }: Props) {
     const [openYears, setOpenYears] = useState<Record<number, boolean>>({});
 
     if (plans.length === 0) {
-        return <section className="page-view plan-view"><p>暂无计划文档。</p></section>;
+        return (
+            <section className="page-view plan-view">
+                <p>暂无计划文档。</p>
+            </section>
+        );
     }
 
     const [latest, ...history] = plans;
@@ -148,8 +223,11 @@ export function PlanView({ plans }: Props) {
                     </div>
 
                     {history.map((doc) => {
-                        const parsed = parsePlan(doc.raw);
-                        const heading = parsed.title || `${doc.year} 历史记录`;
+                        const timeline = parseTimeline(doc.raw);
+                        const parsedPlan = parsePlan(doc.raw);
+                        const isTimeline = timeline.events.length > 0;
+                        const heading =
+                            timeline.title || parsedPlan.title || `${doc.year} 历史记录`;
                         const isOpen = Boolean(openYears[doc.year]);
 
                         return (
@@ -159,13 +237,19 @@ export function PlanView({ plans }: Props) {
                                     className="plan-history-toggle"
                                     onClick={() => toggleYear(doc.year)}
                                 >
-                                    <span className={`plan-history-arrow ${isOpen ? 'open' : ''}`}>▸</span>
+                  <span className={`plan-history-arrow ${isOpen ? 'open' : ''}`}>
+                    ▸
+                  </span>
                                     <span>{heading}</span>
                                 </button>
 
                                 {isOpen && (
                                     <div className="plan-history-content">
-                                        <PlanContent raw={doc.raw} />
+                                        {isTimeline ? (
+                                            <TimelineContent title="" events={timeline.events} />
+                                        ) : (
+                                            <PlanContent raw={doc.raw} />
+                                        )}
                                     </div>
                                 )}
                             </div>
