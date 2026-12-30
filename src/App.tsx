@@ -171,42 +171,24 @@ function App() {
                     {view === 'about' && (
                         <section className="page-view about-view">
                             <h1>关于</h1>
-                            <p>
-                                这里是我的个人知识库，用于归档技术研究、安全笔记与长期思考。
-                                内容按主题文件夹组织，保持原始 Markdown 与图片绑定，方便迁移和复用。
-                            </p>
 
-                            <div className="about-grid">
-                                <div className="about-card">
-                                    <h3>01 核心</h3>
-                                    <p>愿景、审美与做事原则。</p>
-                                </div>
-                                <div className="about-card">
-                                    <h3>02 RFE 特性增强</h3>
-                                    <p>技术研发、系统与底层相关笔记。</p>
-                                </div>
-                                <div className="about-card">
-                                    <h3>03 CVE 漏洞修复</h3>
-                                    <p>漏洞分析、安全防御与分类研究。</p>
-                                </div>
-                                <div className="about-card">
-                                    <h3>04 输出</h3>
-                                    <p>文章输出、术语表与专题整理。</p>
-                                </div>
-                                <div className="about-card">
-                                    <h3>05 Poker G</h3>
-                                    <p>训练、饮食、健身与个人手册。</p>
-                                </div>
-                            </div>
-
-                            <h2>关于作者</h2>
                             <p>
                                 一名持续折腾技术与安全的研究者，喜欢把复杂问题拆开写清楚，
                                 也关注长期训练与个人系统。
                             </p>
 
+                            <h2>目前主要在做</h2>
+                            <ul className="about-list">
+                                <li>技术研发与系统底层</li>
+                                <li>安全与漏洞防御</li>
+                                <li>技术写作与知识沉淀</li>
+                                <li>训练、健康与个人系统</li>
+                            </ul>
+
                             <h2>联系</h2>
-                            <p>可以通过底部 GitHub 链接找到我。</p>
+                            <p>
+                                可以通过底部 GitHub 链接找到我。
+                            </p>
                         </section>
                     )}
 

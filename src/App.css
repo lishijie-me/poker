@@ -1105,3 +1105,15 @@
     font-size: 14px;
   }
 }
+
+.about-list {
+  margin: 0.8em 0 1.2em;
+  padding-left: 1.4em;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.about-list li {
+  margin: 0.25em 0;
+}
