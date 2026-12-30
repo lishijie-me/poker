@@ -152,11 +152,6 @@ function App() {
                 <main className="content-area">
                     {view === 'home' && (
                         <section className="page-view home-view">
-                            <h1>欢迎来到我的知识库</h1>
-                            <p>
-                                这里按文件夹整理了我的文章与笔记。从左侧目录选择一篇文章开始阅读，
-                                也可以看看「热力图」了解更新节奏。
-                            </p>
                             <div className="home-tip">
                                 当前共收录 <strong>{articleMap.size}</strong> 篇文章。
                             </div>
