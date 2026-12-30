@@ -5,6 +5,7 @@ import { activityData } from './generated/activity';
 import { FileTree } from './components/FileTree';
 import { HeatmapView } from './components/HeatmapView';
 import { PlanView } from './components/PlanView';
+import { WeekCalendar } from './components/WeekCalendar';
 import { plans, latestYear } from './plans';
 import type { TreeNode } from './articleTree';
 import './App.css';
@@ -152,6 +153,7 @@ function App() {
                 <main className="content-area">
                     {view === 'home' && (
                         <section className="page-view home-view">
+                            <WeekCalendar />
                             <div className="home-tip">
                                 当前共收录 <strong>{articleMap.size}</strong> 篇文章。
                             </div>
@@ -186,9 +188,7 @@ function App() {
                             </ul>
 
                             <h2>联系</h2>
-                            <p>
-                                可以通过底部 GitHub 链接找到我。
-                            </p>
+                            <p>可以通过底部 GitHub 链接找到我。</p>
                         </section>
                     )}
 

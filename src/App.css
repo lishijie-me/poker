@@ -1117,3 +1117,135 @@
 .about-list li {
   margin: 0.25em 0;
 }
+/* 首页周历 */
+.home-view {
+  max-width: 880px;
+}
+
+.week-card {
+  margin-top: 8px;
+}
+
+.week-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.week-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.week-range {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.week-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(104px, 1fr));
+  gap: 10px;
+  min-width: 780px;
+}
+
+.week-day-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  padding: 14px 8px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.week-day-card:hover {
+  border-color: #bfdbfe;
+  background: #f1f7ff;
+}
+
+.week-day-card.week-day-today {
+  background: #e0ecff;
+  border-color: #93c5fd;
+}
+
+.week-day-week {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+.week-day-date {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.week-day-today .week-day-week,
+.week-day-today .week-day-date {
+  color: #1d4ed8;
+}
+
+.week-day-divider {
+  width: 100%;
+  margin: 10px 0 8px;
+  border-top: 1px dashed #e5e7eb;
+}
+
+.week-day-today .week-day-divider {
+  border-top-color: #bfdbfe;
+}
+
+.week-day-note {
+  min-height: 18px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.week-day-today .week-day-note {
+  color: #1d4ed8;
+}
+
+.home-tip {
+  margin-top: 20px;
+}
+
+/* 关于页作者列表 */
+.about-list {
+  margin: 0.8em 0 1.2em;
+  padding-left: 1.4em;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.about-list li {
+  margin: 0.25em 0;
+}
+
+@media (max-width: 720px) {
+  .week-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .week-scroll {
+    margin-right: -16px;
+    padding-right: 16px;
+  }
+}
